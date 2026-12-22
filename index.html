@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090909">
+<meta name="robots" content="noindex">
+<title>Golden Collections Egypt</title>
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{--ink:#090909;--body:#222;--mute:#696969;--line:#c9c9c9;--bg:#f5f5f5;--err:#b00020}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.6 -apple-system,"Segoe UI",Roboto,"Noto Sans Arabic",Tahoma,Arial,sans-serif;min-height:100vh;border-top:6px solid var(--ink)}
+main{max-width:460px;margin:0 auto;padding:16px 16px 40px}
+.top{display:flex;justify-content:flex-end}
+#lang{background:none;border:1px solid var(--line);color:var(--ink);font:inherit;font-weight:600;padding:8px 18px;min-height:44px;cursor:pointer;border-radius:4px}
+.logo{display:block;height:58px;max-width:240px;object-fit:contain;margin:14px auto 22px}
+.wordmark{text-align:center;color:var(--ink);font-size:22px;font-weight:700;margin:14px 0 22px}
+.card{background:#fff;padding:26px 20px;border-radius:6px;border:1px solid #e5e5e5}
+h1{color:var(--ink);font-size:24px;line-height:1.35;margin:0 0 6px}
+.intro{margin:0 0 22px;color:var(--mute)}
+.f{margin-bottom:18px}
+label.t{display:block;font-weight:600;color:var(--ink);margin-bottom:6px}
+.f input{width:100%;font:inherit;font-size:16px;padding:12px;min-height:50px;border:1px solid #878787;border-radius:4px;background:#fff;color:var(--ink)}
+#mobile,#email{direction:ltr}
+[dir=rtl] #mobile,[dir=rtl] #email{text-align:right}
+:focus-visible{outline:3px solid #878787;outline-offset:2px}
+.bad input{border:2px solid var(--err)}
+.hint{font-size:14px;color:var(--mute);margin-top:4px}
+.e{color:var(--err);font-size:14px;margin-top:4px}
+.e:empty{display:none}
+.priv{background:var(--bg);padding:14px;border-radius:4px;font-size:14px;margin-bottom:16px}
+.priv b{color:var(--ink)}
+.priv p{margin:4px 0 0}
+.priv a{color:var(--ink)}
+.con{display:flex;gap:12px;align-items:flex-start;font-size:15px;cursor:pointer}
+.con input{width:24px;height:24px;flex:none;margin:0;accent-color:var(--ink)}
+#go{width:100%;min-height:54px;border:0;border-radius:4px;background:var(--ink);color:#fff;font:inherit;font-size:17px;font-weight:700;cursor:pointer;margin-top:4px}
+#go:disabled{background:#555;cursor:wait}
+#msg{margin-top:12px;text-align:center}
+.hp{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+</style>
+</head>
+<body>
+<main>
+  <div class="top"><button type="button" id="lang" lang="en">English</button></div>
+  <img class="logo" src="https://eg.goldencollections.net/cdn/shop/files/logo-only-dark.png?v=1795530460&amp;width=480" alt="Golden Collections" onerror="this.hidden=true;document.getElementById('wm').hidden=false">
+  <div class="wordmark" id="wm" hidden>Golden Collections</div>
+  <form class="card" id="form" novalidate>
+    <h1 data-t="title"></h1>
+    <p class="intro" data-t="intro"></p>
+    <div class="f"><label class="t" for="name" data-t="name"></label>
+      <input id="name" name="name" autocomplete="name" maxlength="100" required aria-describedby="e-name"><div class="e" id="e-name" role="alert"></div></div>
+    <div class="f"><label class="t" for="mobile" data-t="mobile"></label>
+      <input id="mobile" name="mobile" type="tel" inputmode="tel" autocomplete="tel" maxlength="25" placeholder="01X XXXX XXXX" required aria-describedby="h-mobile e-mobile">
+      <div class="hint" id="h-mobile" data-t="hint"></div><div class="e" id="e-mobile" role="alert"></div></div>
+    <div class="f"><label class="t" for="email" data-t="email"></label>
+      <input id="email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="150" placeholder="name@example.com" required aria-describedby="e-email"><div class="e" id="e-email" role="alert"></div></div>
+    <div class="hp" aria-hidden="true"><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+    <div class="priv"><b data-t="privT"></b><p data-t="priv"></p><p data-t="priv2"></p>
+      <p><a href="https://eg.goldencollections.net/policies/privacy-policy" target="_blank" rel="noopener" data-t="privL"></a></p></div>
+    <div class="f"><label class="con"><input type="checkbox" id="consent" required aria-describedby="e-consent"><span data-t="consent"></span></label>
+      <div class="e" id="e-consent" role="alert"></div></div>
+    <div class="f"><label class="con"><input type="checkbox" id="marketing"><span data-t="marketing"></span></label></div>
+    <button id="go" type="submit" data-t="go"></button>
+    <div id="msg" class="e" role="alert"></div>
+  </form>
+  <noscript><p>Please enable JavaScript. يرجى تفعيل جافاسكريبت.</p></noscript>
+</main>
+<script>
+var ENDPOINT = 'https://script.google.com/macros/s/AKfycbwNz11sjhYcSE5t4EXPe2VdUkwLoAuaUMDbxVNUuEE4aurO8rD9whmlgCeBbe46eaUZ/exec';
+var REDIRECT = 'https://eg.goldencollections.net/pages/social';
+
+var T = {
+ ar:{title:'أهلًا بك في جولدن كوليكشنز مصر',intro:'سجّل بياناتك للمتابعة. الاسم والموبايل والبريد الإلكتروني مطلوبة.',name:'الاسم بالكامل',mobile:'رقم الموبايل',hint:'خارج مصر؟ ابدأ الرقم بعلامة + ورمز الدولة.',email:'البريد الإلكتروني',
+  privT:'إشعار الخصوصية',priv:'تجمع جولدن كوليكشنز مصر اسمك ورقم موبايلك وبريدك الإلكتروني لتسجيل بياناتك والتواصل معك بشأن هذا التسجيل. تُحفظ البيانات في جداول بيانات جوجل. لطلب الاطلاع على بياناتك أو تصحيحها أو حذفها أو لسحب موافقتك، راسلنا على support@goldencollections.net.',priv2:'لن نرسل إليك عروضًا تسويقية إلا إذا اخترت ذلك أدناه. هذا الاختيار غير مطلوب للمتابعة، ويمكنك إلغاؤه في أي وقت بمراسلتنا على نفس البريد.',privL:'سياسة الخصوصية',
+  consent:'أوافق على جمع بياناتي واستخدامها كما هو موضح في إشعار الخصوصية. (مطلوب)',marketing:'أوافق على تلقي العروض الترويجية والحصرية والحملات التسويقية من جولدن كوليكشنز مصر عبر الموبايل والبريد الإلكتروني. (اختياري)',go:'إرسال ومتابعة',wait:'جارٍ الإرسال…',done:'تم، جارٍ تحويلك…',
+  eName:'اكتب اسمك الأول واسم العائلة.',eMobile:'اكتب رقم موبايل صحيحًا، مثل 01012345678.',eEmail:'اكتب بريدًا إلكترونيًا صحيحًا، مثل name@example.com.',eConsent:'يجب الموافقة للمتابعة.',eSend:'تعذّر حفظ بياناتك. تحقق من اتصالك بالإنترنت ثم حاول مرة أخرى.'},
+ en:{title:'Welcome to Golden Collections Egypt',intro:'Register your details to continue. Name, mobile and email are required.',name:'Full name',mobile:'Mobile number',hint:'Outside Egypt? Start with + and your country code.',email:'Email address',
+  privT:'Privacy notice',priv:'Golden Collections Egypt collects your name, mobile number and email address to register your details and contact you about this registration. The data is stored in Google Sheets. To see, correct or delete your data, or to withdraw your consent, email support@goldencollections.net.',priv2:'We will only send you marketing if you choose it below. You do not need to agree to it to continue, and you can opt out at any time by emailing the same address.',privL:'Privacy policy',
+  consent:'I agree to the collection and use of my data as described in the privacy notice. (Required)',marketing:'I agree to receive promotions, exclusive offers and marketing campaigns from Golden Collections Egypt by mobile and email. (Optional)',go:'Submit and continue',wait:'Submitting…',done:'Done, taking you there…',
+  eName:'Enter your first and last name.',eMobile:'Enter a valid mobile number, such as 01012345678.',eEmail:'Enter a valid email address, such as name@example.com.',eConsent:'You need to agree to continue.',eSend:'Your details could not be saved. Check your connection and try again.'}
+};
+var $ = function(i){return document.getElementById(i)}, lang = 'ar', errs = {}, busy = false;
+var id = Date.now().toString(36) + Math.random().toString(36).slice(2, 12);
+
+function show(){
+  document.documentElement.lang = lang; document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  document.querySelectorAll('[data-t]').forEach(function(n){ n.textContent = T[lang][n.dataset.t]; });
+  $('lang').textContent = lang === 'ar' ? 'English' : 'العربية'; $('lang').lang = lang === 'ar' ? 'en' : 'ar';
+  drawErrs();
+}
+function drawErrs(){
+  ['name','mobile','email','consent'].forEach(function(k){
+    var b = !!errs[k]; $('e-'+k).textContent = b ? T[lang][errs[k]] : '';
+    $(k).setAttribute('aria-invalid', b); $(k).closest('.f').classList.toggle('bad', b);
+  });
+  $('msg').textContent = errs.send ? T[lang].eSend : '';
+}
+function digits(s){
+  return s.replace(/[٠-٩]/g,function(d){return d.charCodeAt(0)-1632}).replace(/[۰-۹]/g,function(d){return d.charCodeAt(0)-1776});
+}
+// Returns +E.164, or '' if invalid. Egyptian numbers must be real mobile prefixes.
+function phone(s){
+  s = digits(s).replace(/[\s().\-\u200e\u200f\u202a-\u202e]/g,'').replace(/^00/,'+');
+  var eg = s.match(/^(?:\+?20)?0?(1[0125]\d{8})$/);
+  if (eg) return '+20' + eg[1];
+  return /^\+(?!20)[1-9]\d{7,14}$/.test(s) ? s : '';
+}
+function mail(s){ s = s.trim().toLowerCase(); return /^[a-z0-9_%+'-]+(\.[a-z0-9_%+'-]+)*@([a-z0-9]([a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}$/.test(s) ? s : ''; }
+function fullName(s){ s = s.trim().replace(/\s+/g,' '); return /^[\p{L}\p{M}.'’-]+( [\p{L}\p{M}.'’-]+)+$/u.test(s) ? s : ''; }
+
+function check(){
+  var d = {name:fullName($('name').value), mobile:phone($('mobile').value), email:mail($('email').value), consent:$('consent').checked};
+  errs = {};
+  if(!d.name) errs.name='eName'; if(!d.mobile) errs.mobile='eMobile'; if(!d.email) errs.email='eEmail'; if(!d.consent) errs.consent='eConsent';
+  return d;
+}
+['name','mobile','email','consent'].forEach(function(k){
+  $(k).addEventListener(k==='consent'?'change':'input', function(){ if(errs[k]){ delete errs[k]; drawErrs(); } });
+});
+$('lang').onclick = function(){ lang = lang === 'ar' ? 'en' : 'ar'; show(); };
+
+$('form').addEventListener('submit', async function(ev){
+  ev.preventDefault(); if (busy) return;
+  var d = check(); drawErrs();
+  var first = ['name','mobile','email','consent'].find(function(k){return errs[k]});
+  if (first) { $(first).focus(); return; }
+  d.marketing = $('marketing').checked; d.lang = lang; d.id = id; d.website = $('website').value;
+  busy = true; $('go').disabled = true; $('go').textContent = T[lang].wait;
+  var c = new AbortController(), timer = setTimeout(function(){c.abort()}, 30000);
+  try {
+    // A plain string body avoids a CORS preflight, which Apps Script cannot answer.
+    var r = await fetch(ENDPOINT, {method:'POST', body:JSON.stringify(d), signal:c.signal});
+    var j = await r.json(); if (!j.ok) throw new Error(j.error || 'not saved');
+    $('go').textContent = T[lang].done;
+    location.replace(REDIRECT);
+  } catch (e) {
+    errs.send = true; busy = false; $('go').disabled = false; $('go').textContent = T[lang].go; drawErrs();
+  } finally { clearTimeout(timer); }
+});
+show();
+</script>
+</body>
+</html>
