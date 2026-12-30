@@ -69,7 +69,25 @@ label.t{display:block;font-weight:600;color:var(--ink);margin-bottom:6px}
 </main>
 <script>
 var ENDPOINT = 'https://script.google.com/macros/s/AKfycbwNz11sjhYcSE5t4EXPe2VdUkwLoAuaUMDbxVNUuEE4aurO8rD9whmlgCeBbe46eaUZ/exec';
-var REDIRECT = 'https://eg.goldencollections.net/pages/social';
+var REDIRECT = 'https://eg.goldencollections.net/';
+
+// Where the visitor came from. The printed exhibition QR opens this page with no tag, so an
+// untagged visit counts as the QR. Any other link must carry a tag, e.g. ?utm_source=instagram
+var SOURCE = (function(){
+  var p = new URLSearchParams(location.search), get = function(k){ return (p.get(k) || '').replace(/[^\p{L}\p{N} _.\-]/gu,'').trim().slice(0,60); };
+  var tag = get('utm_source') || get('src');
+  if (tag) return {name:tag, details:[get('utm_medium'), get('utm_campaign'), get('utm_content')].filter(Boolean).join(' / '), slug:tag, medium:get('utm_medium') || 'link', campaign:get('utm_campaign')};
+  var host = ''; try { host = new URL(document.referrer).hostname.replace(/^www\./,''); } catch(e) {}
+  var social = /(^|\.)(facebook|instagram|tiktok|snapchat|twitter|x|youtube|linkedin)\.com$|^t\.co$/.test(host);
+  if (social || p.has('fbclid')) return {name:'Social link', details:host || 'facebook/instagram', slug:'social_link', medium:'social', campaign:''};
+  return {name:'Exhibition QR', details:'Egypt exhibition 2026', slug:'exhibition_qr', medium:'qr', campaign:'egypt_exhibition_2026'};
+})();
+function destination(){
+  var u = new URL(REDIRECT);
+  u.searchParams.set('utm_source', SOURCE.slug); u.searchParams.set('utm_medium', SOURCE.medium);
+  if (SOURCE.campaign) u.searchParams.set('utm_campaign', SOURCE.campaign);
+  return u.href;
+}
 
 var T = {
  ar:{title:'أهلًا بك في جولدن كوليكشنز مصر',intro:'سجّل بياناتك للمتابعة. الاسم والموبايل والبريد الإلكتروني مطلوبة.',name:'الاسم بالكامل',mobile:'رقم الموبايل',hint:'خارج مصر؟ ابدأ الرقم بعلامة + ورمز الدولة.',email:'البريد الإلكتروني',
@@ -127,6 +145,7 @@ $('form').addEventListener('submit', async function(ev){
   var first = ['name','mobile','email','consent'].find(function(k){return errs[k]});
   if (first) { $(first).focus(); return; }
   d.marketing = $('marketing').checked; d.lang = lang; d.id = id; d.website = $('website').value;
+  d.channel = SOURCE.name; d.channelDetails = SOURCE.details;
   busy = true; $('go').disabled = true; $('go').textContent = T[lang].wait;
   var c = new AbortController(), timer = setTimeout(function(){c.abort()}, 30000);
   try {
@@ -134,7 +153,7 @@ $('form').addEventListener('submit', async function(ev){
     var r = await fetch(ENDPOINT, {method:'POST', body:JSON.stringify(d), signal:c.signal});
     var j = await r.json(); if (!j.ok) throw new Error(j.error || 'not saved');
     $('go').textContent = T[lang].done;
-    location.replace(REDIRECT);
+    location.replace(destination());
   } catch (e) {
     errs.send = true; busy = false; $('go').disabled = false; $('go').textContent = T[lang].go; drawErrs();
   } finally { clearTimeout(timer); }
